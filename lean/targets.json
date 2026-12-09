@@ -24,6 +24,30 @@
           "value": "该函数等于公平二项随机变量在不超过截断上限的条件下的均值，再除以上限。命题 6.4 在式 (43)–(44) 中借助这一比较，用半行端点给出下界。命题 6.6 使用由此得到的界。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes cap 1 and equality at the half-row boundary. Odd rows use the same doubled comparison. Each denominator sum includes the unit term at zero.",
+        "correspondence": {
+          "conclusion": "The weak inequality places the normalized mean at cap s on the left and the normalized mean at cap r on the right.",
+          "correspondence": "Lean represents the admissible integers by naturals, uses Finset.range (r + 1) for each inclusive sum, casts the terms to the reals and expresses the half-row bound by multiplication.",
+          "definitions": "The formula is the reciprocal of the cap times the real quotient of the weighted and unweighted binomial sums over indices from zero to the cap inclusive.",
+          "hypotheses": "The cap comparison uses x ≥ 2 and 1 ≤ r < s with 2s ≤ x. These imply both caps are positive and at most half the row index.",
+          "reviewer": "site-review-DGmjUtYRQXHxwbs9n7DyA3yjN3MxtYwtdiwgJ2mrv-A",
+          "scope": "The target covers the full positive integer-cap reading registered for the conjecture. The original paper presents numerical evidence and uses the conjecture in its protocol bounds.",
+          "source_statement": "The source is Boris Škorić’s Conjecture 6.3 in arXiv:2012.15493v2, section 6.2, page 10, equation (35) and its following sentence."
+        },
+        "dependencies": "Target.lean imports Mathlib for finite sums, binomial coefficients, real coercions and order. The proof citation uses the separately pinned TrureTuring module.",
+        "domains": "All admissible integer indices are nonnegative. Lean uses natural indices and caps, and computes both ratios and the comparison in the real numbers.",
+        "evidence": {
+          "audit_sha256": "de6ef4e0c1b1dd9a17f31ade2075f2f1534edf6ee03456a8797f320c821c5e97",
+          "owner_pull_request": 1,
+          "proposal_sha256": "76de91504f1a2fdc771dd4c007e90d12b5e11866f7d65b9c28e8657b709a200e"
+        },
+        "nonvacuity": "For x = 4, r = 1 and s = 2, all hypotheses hold and the Lean target compares two distinct caps with positive denominators.",
+        "preparer": "site-publication-ce4aa0c6fba7c7d7b730517e32eb9868dc708bc2",
+        "reviewer": "site-review-DGmjUtYRQXHxwbs9n7DyA3yjN3MxtYwtdiwgJ2mrv-A",
+        "source_sha256": "e5d4cfdced29e6730a980258cd40ea98260e6d6b55068a2941dc1269fe27cdd0",
+        "target_digest": "b061d4f428ab81322791f49263890f7dfba3ea846b57ba8aa446dc460b21d146"
+      },
       "source": {
         "authors": [
           "Boris Škorić"
@@ -34,7 +58,7 @@
         "revision": "ce4aa0c6fba7c7d7b730517e32eb9868dc708bc2",
         "sha256": "e5d4cfdced29e6730a980258cd40ea98260e6d6b55068a2941dc1269fe27cdd0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b061d4f428ab81322791f49263890f7dfba3ea846b57ba8aa446dc460b21d146"
     }
   }
