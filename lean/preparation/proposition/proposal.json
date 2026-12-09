@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $x$ and $r$ with $1\\le r\\le x/2$, define\n\n$$\nf(x,r)=\\frac{1}{r}\\cdot\n\\frac{\\displaystyle\\sum_{w=0}^{r}w\\binom{x}{w}}\n     {\\displaystyle\\sum_{w=0}^{r}\\binom{x}{w}}.\n$$",
+      "id": "equation-35",
+      "lean_fragment": "noncomputable def skoricTruncatedBinomialMean (x r : ℕ) : ℝ :=\n  (1 / (r : ℝ)) *\n    ((∑ w ∈ Finset.range (r + 1), (w : ℝ) * (Nat.choose x w : ℝ)) /\n      (∑ w ∈ Finset.range (r + 1), (Nat.choose x w : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $x\\ge 2$ and every pair of integers $r,s$ with $1\\le r<s$ and $2s\\le x$",
+      "id": "admissible-caps",
+      "lean_fragment": "∀ x : ℕ, 2 ≤ x → ∀ r : ℕ, 1 ≤ r → ∀ s : ℕ, r < s → 2 * s ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $x\\ge 2$ and every pair of integers $r,s$ with $1\\le r<s$ and $2s\\le x$, one has $f(x,s)\\le f(x,r)$.",
+      "id": "weak-monotonicity",
+      "lean_fragment": "skoricTruncatedBinomialMean x s ≤ skoricTruncatedBinomialMean x r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sums include both endpoints and have real-valued ratios. The $w=0$ term in each denominator sum equals $1$.",
+      "id": "sum-evaluation",
+      "lean_fragment": "    ((∑ w ∈ Finset.range (r + 1), (w : ℝ) * (Nat.choose x w : ℝ)) /\n      (∑ w ∈ Finset.range (r + 1), (Nat.choose x w : ℝ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce4aa0c6fba7c7d7b730517e32eb9868dc708bc2",
+  "reading": {
+    "en": {
+      "contribution": "The target states the weak comparison for every admissible pair of positive integer caps in each integer binomial row. The pinned TrureTuring theorem establishes this proposition.",
+      "credit": "Boris Škorić posed Conjecture 6.3 and reported numerical corroboration in arXiv:2012.15493v2. TrureTuring supplies the later Lean theorem cited for the frozen comparison.",
+      "motivation": "The conjectured weak decrease lets Proposition 6.4 use the half-row endpoint to bound the normalized truncated mean in equations (43) and (44). Proposition 6.6 uses the resulting bound.",
+      "statement": "For integers $x$ and $r$ with $1\\le r\\le x/2$, define\n\n$$\nf(x,r)=\\frac{1}{r}\\cdot\n\\frac{\\displaystyle\\sum_{w=0}^{r}w\\binom{x}{w}}\n     {\\displaystyle\\sum_{w=0}^{r}\\binom{x}{w}}.\n$$\n\nProve that for every integer $x\\ge 2$ and every pair of integers $r,s$ with $1\\le r<s$ and $2s\\le x$, one has $f(x,s)\\le f(x,r)$.",
+      "title": "Škorić’s Conjecture 6.3 on the normalized truncated binomial mean"
+    },
+    "zh": {
+      "contribution": "Lean 目标量化每个整数二项系数行内的所有可行正整数上限对，固定弱不等式。TrureTuring 的固定声明证明这一命题。",
+      "credit": "Boris Škorić 在 arXiv:2012.15493v2 提出猜想 6.3，并报告数值验证。TrureTuring 提供了所引用的后续 Lean 证明。",
+      "motivation": "命题 6.4 在式 (43) 和 (44) 借助均值随上限非增的性质，以半行端点给出下界。命题 6.6 使用由此得到的界。",
+      "statement": "对整数 $x$ 和 $r$，若 $1\\le r\\le x/2$，定义\n\n$$\nf(x,r)=\\frac{1}{r}\\cdot\n\\frac{\\displaystyle\\sum_{w=0}^{r}w\\binom{x}{w}}\n     {\\displaystyle\\sum_{w=0}^{r}\\binom{x}{w}}.\n$$\n\n证明对每个整数 $x\\ge 2$ 和每对满足 $1\\le r<s$、$2s\\le x$ 的整数 $r,s$，都有 $f(x,s)\\le f(x,r)$。",
+      "title": "Škorić 猜想 6.3：归一化截断二项均值的单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192344-76D5-SkoricTruncatedBinomialMean",
+  "review_scope": {
+    "boundary_cases": "The domain includes cap 1 and equality at the half-row boundary. Odd rows use the same doubled comparison. Each denominator sum includes the unit term at zero.",
+    "correspondence": {
+      "conclusion": "The weak inequality places the normalized mean at cap s on the left and the normalized mean at cap r on the right.",
+      "correspondence": "Lean represents the admissible integers by naturals, uses Finset.range (r + 1) for each inclusive sum, casts the terms to the reals and expresses the half-row bound by multiplication.",
+      "definitions": "The formula is the reciprocal of the cap times the real quotient of the weighted and unweighted binomial sums over indices from zero to the cap inclusive.",
+      "hypotheses": "The cap comparison uses x ≥ 2 and 1 ≤ r < s with 2s ≤ x. These imply both caps are positive and at most half the row index.",
+      "reviewer": "site-review-DGmjUtYRQXHxwbs9n7DyA3yjN3MxtYwtdiwgJ2mrv-A",
+      "scope": "The target covers the full positive integer-cap reading registered for the conjecture. The original paper presents numerical evidence and uses the conjecture in its protocol bounds.",
+      "source_statement": "The source is Boris Škorić’s Conjecture 6.3 in arXiv:2012.15493v2, section 6.2, page 10, equation (35) and its following sentence."
+    },
+    "dependencies": "Target.lean imports Mathlib for finite sums, binomial coefficients, real coercions and order. The proof citation uses the separately pinned TrureTuring module.",
+    "domains": "All admissible integer indices are nonnegative. Lean uses natural indices and caps, and computes both ratios and the comparison in the real numbers.",
+    "nonvacuity": "For x = 4, r = 1 and s = 2, all hypotheses hold and the Lean target compares two distinct caps with positive denominators.",
+    "preparer": "site-publication-ce4aa0c6fba7c7d7b730517e32eb9868dc708bc2",
+    "reviewer": "site-review-DGmjUtYRQXHxwbs9n7DyA3yjN3MxtYwtdiwgJ2mrv-A",
+    "source_sha256": "e5d4cfdced29e6730a980258cd40ea98260e6d6b55068a2941dc1269fe27cdd0",
+    "target_digest": "b061d4f428ab81322791f49263890f7dfba3ea846b57ba8aa446dc460b21d146"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Boris Škorić"
+    ],
+    "locator": "§6.2, p. 10, Conjecture 6.3 and equation (35).",
+    "path": "README.md",
+    "prior_credit": "Boris Škorić posed Conjecture 6.3 and reported numerical corroboration in §6.2. The discussion in §7 records its open status in arXiv v2.",
+    "revision": "ce4aa0c6fba7c7d7b730517e32eb9868dc708bc2",
+    "sha256": "e5d4cfdced29e6730a980258cd40ea98260e6d6b55068a2941dc1269fe27cdd0"
+  },
+  "source_digest": "e5d4cfdced29e6730a980258cd40ea98260e6d6b55068a2941dc1269fe27cdd0",
+  "sources": {
+    "README.md": {
+      "sha256": "e5d4cfdced29e6730a980258cd40ea98260e6d6b55068a2941dc1269fe27cdd0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The normalized truncated binomial mean in equation (35). -/\nnoncomputable def skoricTruncatedBinomialMean (x r : ℕ) : ℝ :=\n  (1 / (r : ℝ)) *\n    ((∑ w ∈ Finset.range (r + 1), (w : ℝ) * (Nat.choose x w : ℝ)) /\n      (∑ w ∈ Finset.range (r + 1), (Nat.choose x w : ℝ)))\n\n/-- Škorić's Conjecture 6.3 in arXiv:2012.15493v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℕ, 2 ≤ x → ∀ r : ℕ, 1 ≤ r → ∀ s : ℕ, r < s → 2 * s ≤ x →\n    skoricTruncatedBinomialMean x s ≤ skoricTruncatedBinomialMean x r\n",
+    "state": "preparing",
+    "target_digest": "b061d4f428ab81322791f49263890f7dfba3ea846b57ba8aa446dc460b21d146"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finset.range (r + 1) includes both 0 and r. The least allowed cap is 1, and the half-row cap is included when the row length is even.",
+      "clause": "equation-35",
+      "conclusion": "For each cap the function returns its cap-normalized weighted mean as a real number. This is the value on both sides of the final comparison.",
+      "definitions": "Lean multiplies the weighted sum divided by the unweighted sum by the real reciprocal of r, matching the factors and parentheses of equation (35).",
+      "dependencies": "Mathlib supplies the natural binomial coefficients, the finite sum notation, the real coercions and real division used in the definition.",
+      "hypotheses": "The frozen introductory range requires 1 ≤ r and r ≤ x/2. The comparison hypotheses enforce these bounds on each cap to which the Lean definition is applied.",
+      "nonvacuity": "For x = 4 and cap r = 1, both sums contain the indices 0 and 1. The denominator includes the coefficient 1 at index zero, and the cap is positive.",
+      "quantifiers": "Equation (35) defines a function for every integer row x and each integer cap r in the positive half-row range. Lean represents both as natural numbers.",
+      "scope_and_credit": "This is Škorić’s scalar function in arXiv v2, equation (35). TrureTuring’s separate Lean declaration proves the comparison for the registered integer domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound uses multiplication by two, which includes odd rows with caps at most the floor of x/2. Rows 2 and 3 have a single positive admissible cap.",
+      "clause": "admissible-caps",
+      "conclusion": "Every triple satisfying the four inequalities is in the domain of the weak comparison, with the same row index on both sides.",
+      "definitions": "At a fixed row, r and s select the respective positive caps of the same normalized truncated binomial mean from equation (35).",
+      "dependencies": "Natural-number order and multiplication encode the integer half-row condition. The assumptions ensure that restriction to natural numbers preserves all admissible triples.",
+      "hypotheses": "Lean spells 1 ≤ r < s as 1 ≤ r and r < s. The condition 2 * s ≤ x is equivalent to s ≤ x/2 for these integers and also implies 2 * r ≤ x.",
+      "nonvacuity": "The row x = 4 and caps r = 1 and s = 2 satisfy all four Lean hypotheses, including equality at 2 * s = x.",
+      "quantifiers": "The frozen manuscript quantifies over every integer x ≥ 2 and every integer pair r,s in the admissible range. Lean has the same universal quantifiers over the corresponding natural numbers.",
+      "scope_and_credit": "This is the positive integer domain of the archived reading of Škorić’s Conjecture 6.3. The explicit bound x ≥ 2 follows from the positive-cap constraints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison of distinct caps includes r = 1 and an admissible cap s with 2s = x. The equal-cap comparison follows from reflexivity of real order.",
+      "clause": "weak-monotonicity",
+      "conclusion": "The required real inequality is f(x,s) ≤ f(x,r). The Lean direction is the same, consistent with the weak bound used from the conjecture in equation (44).",
+      "definitions": "Each side applies the same equation (35) function, with cap s on the left and cap r on the right.",
+      "dependencies": "The frozen conclusion uses real order and the equation (35) definition. The pinned TrureTuring result separately supplies the proof of the identical proposition.",
+      "hypotheses": "The comparison starts from x ≥ 2, r positive, r strictly below s and 2s ≤ x. The half-row constraint applies to the larger cap.",
+      "nonvacuity": "The fully admissible triple x = 5, r = 1, s = 2 has distinct caps in an odd row, so the conclusion makes an actual comparison there.",
+      "quantifiers": "The conclusion holds for every admissible pair of caps within each fixed row. The comparison ranges over all such rows and pairs.",
+      "scope_and_credit": "Škorić states the conjecture and reports numerical evidence in v2. The registered reading uses weak decrease, and TrureTuring supplies the later cited Lean proof of that reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index w = 0 supplies one unit to the unweighted sum and zero to the weighted sum. The term at the cap appears in both sums.",
+      "clause": "sum-evaluation",
+      "conclusion": "The normalized mean agrees with the usual real-valued quotient on the full admitted domain, with the inclusive sums specified in the frozen assumptions.",
+      "definitions": "Both sums use the same Finset.range (r + 1). Nat.choose x w and the numerator weight w are cast to the reals before the sum and division.",
+      "dependencies": "Mathlib supplies Finset.range, Nat.choose and real arithmetic. The natural binomial coefficient at zero equals one and all others are nonnegative.",
+      "hypotheses": "The comparison ensures both caps are at least 1. Each unweighted sum is positive because its zero term is one and each binomial coefficient is nonnegative.",
+      "nonvacuity": "At the first admitted cap, r = 1, each sum has the zero term and the cap term. Its two factors of division have positive denominators.",
+      "quantifiers": "For each cap t used in a comparison, the summation index runs through all natural numbers w with 0 ≤ w ≤ t.",
+      "scope_and_credit": "The endpoint and positivity checks explain the arithmetic of Škorić’s equation (35) on its frozen comparison domain, including the even half-row endpoint.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76de91504f1a2fdc771dd4c007e90d12b5e11866f7d65b9c28e8657b709a200e",
+  "repository": "lean4human/L4H-20261209-192344-76D5-SkoricTruncatedBinomialMean",
+  "reviewer_operation": "site-review-DGmjUtYRQXHxwbs9n7DyA3yjN3MxtYwtdiwgJ2mrv-A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete scalar conjecture consists of equation (35), its positive integer half-row domain and decrease in the cap. The frozen manuscript and Lean target retain the factor 1/r, both inclusive sums, the admissibility of both caps and the weak inequality of the archived reading. Equation (44) uses that weak direction. The integer constraints imply x ≥ 2, and the cap and sum denominators are positive. Section 7 confirms numerical evidence for the conjecture in this version and discusses separate questions about non-repudiation and key expenditure.",
+  "source_digest": "e5d4cfdced29e6730a980258cd40ea98260e6d6b55068a2941dc1269fe27cdd0",
+  "target_id": "proposition"
+}
