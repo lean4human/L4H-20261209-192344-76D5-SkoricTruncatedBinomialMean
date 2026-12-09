@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192344-76D5-SkoricTruncatedBinomialMean",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $x$ and $r$ with $1\\le r\\le x/2$, define\n\n$$\nf(x,r)=\\frac{1}{r}\\cdot\n\\frac{\\displaystyle\\sum_{w=0}^{r}w\\binom{x}{w}}\n     {\\displaystyle\\sum_{w=0}^{r}\\binom{x}{w}}.\n$$\n\nProve that for every integer $x\\ge 2$ and every pair of integers $r,s$ with $1\\le r<s$ and $2s\\le x$, one has $f(x,s)\\le f(x,r)$.",
+          "title": "Škorić’s Conjecture 6.3 on the normalized truncated binomial mean",
+          "value": "The function is the conditional mean of a fair binomial random variable given that it is at most the cap, divided by that cap. The comparison lets Proposition 6.4 bound this quantity using the half-row endpoint in equations (43)–(44). Proposition 6.6 uses the resulting bound."
+        },
+        "zh": {
+          "statement": "对整数 $x$ 和 $r$，若 $1\\le r\\le x/2$，定义\n\n$$\nf(x,r)=\\frac{1}{r}\\cdot\n\\frac{\\displaystyle\\sum_{w=0}^{r}w\\binom{x}{w}}\n     {\\displaystyle\\sum_{w=0}^{r}\\binom{x}{w}}.\n$$\n\n证明对每个整数 $x\\ge 2$ 和每对满足 $1\\le r<s$、$2s\\le x$ 的整数 $r,s$，都有 $f(x,s)\\le f(x,r)$。",
+          "title": "Škorić 猜想 6.3：归一化截断二项均值的单调性",
+          "value": "该函数等于公平二项随机变量在不超过截断上限的条件下的均值，再除以上限。命题 6.4 在式 (43)–(44) 中借助这一比较，用半行端点给出下界。命题 6.6 使用由此得到的界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Boris Škorić"
+        ],
+        "locator": "§6.2, p. 10, Conjecture 6.3 and equation (35).",
+        "path": "README.md",
+        "prior_credit": "Boris Škorić posed Conjecture 6.3 and reported numerical corroboration in §6.2. The discussion in §7 records its open status in arXiv v2.",
+        "revision": "ce4aa0c6fba7c7d7b730517e32eb9868dc708bc2",
+        "sha256": "e5d4cfdced29e6730a980258cd40ea98260e6d6b55068a2941dc1269fe27cdd0"
+      },
+      "state": "preparing",
+      "target_digest": "b061d4f428ab81322791f49263890f7dfba3ea846b57ba8aa446dc460b21d146"
+    }
+  }
 }
